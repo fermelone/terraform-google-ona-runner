@@ -50,7 +50,7 @@ resource "google_compute_region_url_map" "lb" {
       header_action {
         request_headers_to_add {
           header_name  = "X-Gitpod-GCP-ID"
-          header_value = var.project_id
+          header_value = local.cloud_account_id
           replace      = true
         }
       }

@@ -4,6 +4,12 @@ variable "project_id" {
   type        = string
 }
 
+variable "cloud_account_id" {
+  description = "GCP project ID used as the Ona custom domain cloud account identity. For Shared VPC, set this to the host project that owns the VPC network. Defaults to project_id."
+  type        = string
+  default     = null
+}
+
 variable "region" {
   description = "GCP region for the load balancer and PSC endpoint"
   type        = string

@@ -36,6 +36,7 @@ output "connection_instructions" {
     Load Balancer:    ${var.load_balancer_type == "external" ? "External (public)" : "Internal (private)"}
     PSC Endpoint IP:  ${google_compute_address.psc_ip.address}
     Project ID:       ${var.project_id}
+    Cloud Account ID: ${local.cloud_account_id}
     
     HTTPS is enabled with the provided SSL certificate.
     
@@ -45,7 +46,7 @@ output "connection_instructions" {
     
     The load balancer automatically injects the project ID header:
     
-      X-Gitpod-GCP-ID: ${var.project_id}
+      X-Gitpod-GCP-ID: ${local.cloud_account_id}
     
     The relay validates this against actual PSC connections.
     This prevents spoofing attacks.

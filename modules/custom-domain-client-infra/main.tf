@@ -10,7 +10,8 @@ data "google_compute_subnetwork" "subnet" {
 
 # Local variables
 locals {
-  service_name = var.service_name
+  service_name     = var.service_name
+  cloud_account_id = coalesce(var.cloud_account_id, var.project_id)
   labels = {
     app       = "gitpod"
     component = "custom-domain-client"

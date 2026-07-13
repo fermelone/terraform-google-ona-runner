@@ -44,6 +44,8 @@ Edit `terraform.tfvars` with your values:
 
 ```hcl
 project_id = "your-gcp-project-id"
+# Optional: for Shared VPC, set this to the host project that owns the VPC network.
+# cloud_account_id = "your-shared-vpc-host-project-id"
 region     = "us-central1"
 
 vpc_network            = "default"
@@ -52,6 +54,11 @@ subnet_name            = "default"
 domain_name        = "gitpod.example.com"
 certificate_manager_cert_id = "projects/your-gcp-project-id/regions/us-central1/certificates/gitpod-custom-domain-cert"
 ```
+
+For Shared VPC deployments, keep `project_id` set to the project where this
+module creates resources, and set `cloud_account_id` to the host project that
+owns the VPC network. Ona validates the injected `X-Gitpod-GCP-ID` header
+against the PSC consumer network project.
 
 ### 2. Deploy Infrastructure
 
@@ -94,6 +101,7 @@ gcloud compute forwarding-rules describe gitpod-custom-domain-psc \
 | Name | Description | Type | Required |
 |------|-------------|------|----------|
 | `project_id` | GCP project ID | string | Yes |
+| `cloud_account_id` | GCP project ID used as the Ona custom domain cloud account identity. For Shared VPC, set this to the host project that owns the VPC network. Defaults to `project_id`. | string | No |
 | `region` | GCP region | string | Yes |
 | `vpc_network` | VPC network name | string | No (default: "default") |
 | `subnet_name` | Subnet name | string | No (default: "default") |
